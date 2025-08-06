@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATSUI新卒採用サイト</title>
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="index">
+  <div class="wrapper">
+    <!-- 右側 -->
+    <div id="scroll">
+      <div class="scroll_item"></div>
+      <div class="scroll_item"></div>
+      <div class="scroll_item"></div>
+    </div>
+    <!-- 左側 -->
+    <div class="container">
+      <header>
+        <div class="logo">
+          <p>MATSUI</p>
+          <div class="logo_line"></div>
+        </div>
+        <nav>
+            <ul>
+              <li>Internship Entry</li>
+              <li>Entry</li>
+              <li>Login to My Page</li>
+            </ul>
+            <div class="nav_translation">
+              <img src="img/translation.png" alt="翻訳">
+          </div>
+          <div class="nav_menu">
+            <img src="img/menu.png" alt="メニュー">
+          </div>
+        </nav>
+      </header>
+      <div class="hero">
+        <img src="img/challenge.png" alt="挑戦">
+        <p>挑戦することが
+          <br>君の最強の武器になる
+        </p>
+      </div>
+      <div class="middle">
+        <div class="middle_box1">
+          <img class="middle_img" src="img/middle1.png" alt="男性1">
+          <img class="middle_img" src="img/middle2.png" alt="男性2">
+          <img class="middle_img" src="img/middle3.png" alt="女性1">
+          <img class="middle_img" src="img/middle4.png" alt="女性2">
+        </div>
+        <div class="middle_box2">
+          <p>仲間とともに
+            <br>誰も見たことのない未来を
+          </p>
+        </div>
+      </div>
+      <div class="under">
+        <img src="img/boat.png" alt="船">
+        <p>一歩踏み出せば世界は変わる
+          <br>その先に広がる無限の可能性へ
+        </p>
+      </div>
+      <div class="btn">
+        <div class="btn_box1">
+          <p>Recruitment</p>
+          <p class="btn_box1_txt">募集要項</p>
+        </div>
+        <div class="btn_box2">
+          <p>Internship Entry</p>
+          <p class="btn_box2_txt">インターンシップ</p>
+        </div>
+        <div class="btn_box3">
+          <p>Entry</p>
+          <p class="btn_box3_txt">エントリー</p>
+        </div>
+      </div>
+      <footer>
+        <div class="footer_box">
+          <p>個人情報について</p>
+          <p>プライバシーポリシー</p>
+        </div>
+        <div class="footer_box2">
+          <small>&copy;MATSUI Group Co., Ltd.</small>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /上の写真/ 
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOMContentLoaded event fired');
+      const heroImage = document.querySelector('.hero-image');
+      const heroText = document.querySelector('.hero-text');
+
+      console.log('heroImage:', heroImage);
+      console.log('heroText:', heroText);
+
+      heroImage.style.opacity = 1;
+      console.log('heroImage opacity:', heroImage.style.opacity);
+
+      setTimeout(() => {
+        heroText.style.opacity = 1;
+        console.log('heroText opacity:', heroText.style.opacity);
+      }, 2000);
+    });
+
+    /真ん中の写真/ 
+    window.addEventListener('scroll', function() {
+    const imgElements = document.querySelectorAll('.middle_img');
+    const textElements = document.querySelectorAll('.fade-in-text');
+
+    imgElements.forEach((element, index) => {
+        const position = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+
+        if (position < screenPosition) {
+            setTimeout(() => {
+                element.classList.add('visible');
+            }, index * 500);
+        }
+    });
+
+    textElements.forEach((element) => {
+        const position = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+
+        if (position < screenPosition) {
+            setTimeout(() => {
+                element.classList.add('visible');
+            }, imgElements.length * 500); // 画像のフェードイン後にテキストをフェードイン
+        }
+    });
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Bebas+Neue&family=Noto+Sans+JP:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rowdies:wght@300;400;700&family=Zen+Antique+Soft&display=swap');
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.wrapper {
+  display: flex;
+}
+
+/* 左側 */
+#scroll {
+  flex: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: black;
+  width: 100vw;
+  height: 100vh;
+}
+
+#index .scroll_item {
+  width: 15px;
+  height: 15px;
+  background-color:#009BDD;
+  margin-top: 30px;
+  margin-left: 30px;
+  margin-right: 30px;
+}
+
+/* 右側 */
+.container {
+  flex: 10;
+  width: 100vw;
+  height: 100vw;
+}
+
+/* ヘッダー */
+header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 240px;
+  height: 115px;
+  padding: 0px 25px;
+}
+
+.logo p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #090909;
+  font-family: Rowdies;
+  font-size: 32px;
+  font-weight: 700;
+  padding: 10px;
+}
+
+.logo_line {
+  width: 115px;
+  height: 5px;
+  background: #009BDD;
+  margin-top: 7px;
+}
+
+nav ul{
+  display: flex;
+  text-align: center;
+  padding-top: 30px;
+  padding-right: 50px;
+}
+
+nav li {
+  list-style: none;
+  padding-top: 15px;
+  padding-right: 100px;
+}
+
+.nav_translation {
+  padding-top: 10px;
+  padding-right: 30px;
+}
+
+.nav_menu {
+  padding-right: 30px;
+}
+
+/* 上の写真 */
+.hero {
+  position: relative;
+  width: 100vw;
+  line-height: 0;
+}
+
+.hero p {
+  position: absolute;
+  top: 60%;
+  left: 25%;
+  text-align: center;
+  color: #FFF;
+  font-family: "Zen Antique Soft";
+  font-size: 4rem;
+  line-height: 1;
+}
+
+
+/* 上仮 */
+/* 画像のスタイル */
+.middle_img {
+  opacity: 0; /* 最初は透明 */
+  transition: opacity 2s ease-in-out; /* 2秒かけて徐々に表示 */
+}
+
+/* テキストのスタイル */
+.middle_text {
+  opacity: 0; /* 最初は透明 */
+  transition: opacity 2s ease-in-out; /* 2秒かけて徐々に表示 */
+}
+
+.hero-text {
+  position: absolute;
+  top: 60%;
+  left: 25%;
+  text-align: center;
+  color: #FFF;
+  font-family: "Zen Antique Soft";
+  font-size: 4rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+
+/* 真ん中の写真 */
+.middle {
+  position: relative;
+  text-align: center;
+}
+
+.middle_box1 {
+  display: flex;
+}
+
+.middle_box1 img {
+  width: 25%;
+}
+
+.middle_img {
+  opacity: 0;
+  transform: translateY(-50px); /* 上からフェードイン */
+  transition: opacity 2s ease-out, transform 2s ease-out;
+  transition-delay: calc(var(--delay) * 0.8s);
+  object-fit: cover;
+}
+
+.middle_img.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.middle_box2 {
+  position: absolute;
+  top: 60%;
+  left: 0;
+}
+
+.middle_box2 p {
+  background-color: rgba(9, 9, 9, 0.35);
+  color: #FFF;
+  font-family: "Zen Antique Soft";
+  font-size: 60px;
+  padding: 30px 150px 50px;
+}
+
+.fade-in-text {
+  opacity: 0;
+  transform: translateY(50px); /* 下からフェードイン */
+  transition: opacity 2s ease-out, transform 2s ease-out;
+}
+
+.fade-in-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 仮 */
+.middle {
+  position: relative;
+  text-align: center;
+}
+
+.middle_box1 {
+  display: flex;
+}
+
+.middle_box1 img {
+  width: 25%;
+}
+
+.middle_img {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: opacity 2s ease-out, transform 2s ease-out;
+  object-fit: cover;
+}
+
+.middle_img.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.middle_box2 {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%) translateY(50px); /* 初期位置を画面下に設定 */
+  opacity: 0; /* 初期状態を非表示に設定 */
+  transition: opacity 2s ease-out, transform 2s ease-out;
+}
+
+.middle_box2 p {
+  background-color: rgba(9, 9, 9, 0.35);
+  color: #FFF;
+  font-family: "Zen Antique Soft";
+  font-size: 60px;
+  padding: 30px 150px 50px;
+}
+
+.middle_box2.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* 下の写真 */
+.under {
+  position: relative;
+  width: 100vw;
+}
+
+.under p {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  text-align: right;
+  color: #FFF;
+  font-family: "Zen Antique Soft";
+  font-size: 60px;
+}
+
+/* 各種ボタン */
+.btn {
+  display: flex;
+  justify-content: space-around;
+  padding: 70px;
+  margin: 40px;
+}
+
+.btn_box1 {
+  width: 300px;
+  height: 130px;
+  text-align: center;
+  background-color: #090909;
+  color:  #009BDD;
+  font-family: Bebas Neue;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  padding-top: 35px;
+  padding-bottom: 0px;
+}
+
+.btn_box1_txt,
+.btn_box2_txt,
+.btn_box3_txt {
+  font:  Sans JP;
+  font-size: 0.9rem;
+  font-weight: 200;
+  padding-top: 0px;
+}
+
+.btn_box2 {
+  width: 300px;
+  height: 130px;
+  text-align: center;
+  background-color: #FFF;
+  color:  #009BDD;
+  font-family: Bebas Neue;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  border: 1px solid #009BDD;
+  padding-top: 35px;
+  padding-bottom: 0px;
+}
+
+.btn_box3 {
+  width: 300px;
+  height: 130px;
+  text-align: center;
+  background-color:  #009BDD;
+  color: #FFF;
+  font-family: Bebas Neue;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  padding-top: 35px;
+  padding-bottom: 0px;
+}
+
+/* フッター */
+footer {
+  background-color: black;
+  color: #FFF;
+}
+
+.footer_box {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+}
+
+.footer_box p {
+  display: flex;
+  font-family: Aboreto;
+  padding-top: 20px;
+  padding-right: 30px;
+  padding-bottom: 10px;
+}
+
+.footer_box2 {
+  text-align: center;
+  padding-right: 60px;
+  padding-bottom: 10px;
+}
